@@ -65,7 +65,7 @@ BIN_PATH="$OUTPUT_DIR/$BIN_NAME"
 if [ "$CLEAN" -eq 1 ]; then
     echo ">>> 清理旧构建产物 (仅 Linux 侧): $OUTPUT_DIR"
     rm -f "$OUTPUT_DIR/$BIN_NAME"
-    rm -rf "$OUTPUT_DIR"/diting_*_linux_*
+    rm -f "$OUTPUT_DIR"/DITING-*-v*-*.deb
 fi
 mkdir -p "$OUTPUT_DIR"
 
@@ -143,7 +143,8 @@ if [ "$PACKAGE" -eq 1 ]; then
         *)   DEB_ARCH="$ARCH" ;;
     esac
 
-    PKG_NAME="diting_${VERSION}_linux_${ARCH}"
+    BUILD_TYPE_LC="$(printf '%s' "$BUILD_TYPE" | tr '[:upper:]' '[:lower:]')"
+    PKG_NAME="DITING-${BUILD_TYPE_LC}-v${VERSION}-${ARCH}"
     TMP_STAGE="$(mktemp -d /tmp/diting-pkg.XXXXXX 2>/dev/null || mktemp -d)"
     PKG_DIR="$TMP_STAGE/$PKG_NAME"
 

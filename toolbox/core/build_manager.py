@@ -102,6 +102,11 @@ def format_size(bytes_num: int) -> str:
     return f"{bytes_num} B"
 
 
+def artifact_stem(build_type: str, version: str, arch: str) -> str:
+    """安装包统一命名规范: DITING-<build_type>-v<version>-<arch>。"""
+    return f"DITING-{build_type.lower()}-v{version}-{arch}"
+
+
 def _remove_path(path: str) -> None:
     """删除构建残留的文件或目录；清理失败不应中断构建。"""
     try:
@@ -312,7 +317,7 @@ def build_pipeline(
         if not ensure_installer_assets(on_log, is_cancelled):
             return _fail("安装器品牌资源生成失败")
 
-        installer_stem = f"DITING-{build_type.lower()}-v{version}"
+        installer_stem = artifact_stem(build_type, version, "amd64")
         installer_path = os.path.join(bin_dir, installer_stem + ".exe")
         cmd_inno = [
             iscc,
@@ -352,13 +357,14 @@ def build_pipeline(
             if not run_cmd_live(cmd_pkg, cwd=server_dir, on_log=on_log, is_cancelled=is_cancelled):
                 return _fail("Linux 发行包打包失败")
 
-            deb_name = f"diting_{version}_linux_{deb_arch}.deb"
+            deb_stem = artifact_stem(build_type, version, deb_arch)
+            deb_name = deb_stem + ".deb"
             deb_file = os.path.join(bin_dir, deb_name)
             if not os.path.exists(deb_file):
                 return _fail("未找到生成的 DEB 安装包产物")
 
             raw_linux_bin = os.path.join(bin_dir, "diting-service")
-            leftover_dir = os.path.join(bin_dir, f"diting_{version}_linux_{deb_arch}")
+            leftover_dir = os.path.join(bin_dir, deb_stem)
             _remove_path(raw_linux_bin)
             _remove_path(leftover_dir)
 
