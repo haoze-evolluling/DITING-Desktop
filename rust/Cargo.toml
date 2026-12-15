@@ -1,0 +1,33 @@
+[workspace]
+members = [
+    "crates/desktop/diting-desktop-api",
+    "crates/desktop/diting-desktop-app",
+    "crates/desktop/diting-desktop-core",
+    "crates/desktop/diting-desktop-dns",
+    "crates/desktop/diting-desktop-ipc",
+    "crates/desktop/diting-desktop-platform",
+    "crates/desktop/diting-desktop-service",
+    "crates/desktop/diting-desktop-sqlite",
+    "crates/desktop/diting-filter-core",
+    "crates/desktop/diting-rewrite-core",
+    "crates/desktop/diting-stamp-core",
+]
+resolver = "2"
+
+[profile.dev]
+debug = 1
+
+[profile.dev.package."*"]
+debug = 0
+
+[profile.test]
+debug = 1
+
+[profile.test.package."*"]
+debug = 0
+
+[profile.release]
+strip = "symbols"
+lto = true
+codegen-units = 1
+opt-level = "s"

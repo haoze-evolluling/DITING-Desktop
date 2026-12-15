@@ -1,0 +1,2 @@
+pywebview>=5.0,<7
+pillow>=10.0,<14
